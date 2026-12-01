@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#8f2448">
+<title>For Adi, with love ❤️</title>
+<style>
+:root{--rose:#9d244d;--pink:#ffd5df;--gold:#f5cf79;--ink:#421b2c}
+*{box-sizing:border-box}
+body{margin:0;font-family:Georgia,'Times New Roman',serif;color:#fff;background:radial-gradient(circle at 20% 10%,#7f3457 0,#39172f 45%,#180f25 100%);min-height:100vh;overflow-x:hidden}
+button{font:inherit;cursor:pointer}
+.screen{min-height:100svh;display:none;align-items:center;justify-content:center;padding:28px 18px;position:relative;text-align:center}
+.screen.active{display:flex;animation:fade .8s ease}
+@keyframes fade{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.panel{width:min(720px,100%);padding:clamp(24px,6vw,52px);border:1px solid #f5cf7966;border-radius:28px;background:linear-gradient(145deg,#ffffff12,#ffffff08);box-shadow:0 20px 70px #0005;backdrop-filter:blur(8px)}
+.kicker{letter-spacing:.22em;text-transform:uppercase;font:12px Arial,sans-serif;color:var(--gold)}
+h1{font-size:clamp(2.5rem,9vw,5.5rem);line-height:1.02;margin:16px 0;color:#ffe5eb;font-weight:normal}
+h2{font-size:clamp(2rem,7vw,3.6rem);color:#ffe1e8;font-weight:normal;margin:8px 0 18px}
+p{font-size:clamp(1.05rem,3vw,1.25rem);line-height:1.75;color:#f9eaf0}
+.script{font-style:italic;color:var(--gold)}
+.btn{border:0;border-radius:999px;padding:14px 25px;margin:9px 5px;background:linear-gradient(120deg,#f7d58b,#e8a9b8);color:#45182d;font: bold 15px Arial,sans-serif;box-shadow:0 8px 24px #0003;transition:transform .2s}
+.btn:hover{transform:translateY(-2px)}
+.btn.secondary{background:#ffffff18;color:#fff;border:1px solid #f5cf79aa}
+.cake-wrap{margin:24px auto 10px;width:min(340px,85vw);position:relative;height:230px}
+.cake{position:absolute;bottom:10px;left:50%;transform:translateX(-50%);width:260px;height:118px;border-radius:18px 18px 24px 24px;background:linear-gradient(#ffcfdb 0 20%,#b83e68 20% 30%,#ffe3e9 30% 100%);box-shadow:inset 0 -12px #d98aa4,0 15px 25px #0004}
+.cake:before{content:"";position:absolute;top:-17px;left:0;width:100%;height:34px;border-radius:50%;background:#fff0f3;box-shadow:inset 0 -7px #f3b4c6}
+.cake:after{content:"";position:absolute;top:34px;left:0;width:100%;height:12px;background:repeating-linear-gradient(90deg,#f6c96d 0 13px,#fff0 13px 25px)}
+.candle{position:absolute;bottom:128px;left:50%;width:12px;height:66px;transform:translateX(-50%);border-radius:4px;background:repeating-linear-gradient(45deg,#fff 0 7px,#d84d76 7px 14px);z-index:2}
+.flame{position:absolute;top:-25px;left:1px;width:11px;height:21px;border-radius:50% 50% 45% 45%;background:radial-gradient(ellipse at 50% 70%,#fff8b2 0 20%,#ffb32e 45%,#ff6a31 75%);filter:drop-shadow(0 0 10px #ffbd52);animation:flicker .65s infinite alternate}
+@keyframes flicker{to{transform:scale(.82) rotate(7deg);opacity:.85}}
+.candle.out .flame{display:none}
+.hearts{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:0}
+.heart{position:absolute;bottom:-30px;color:#ffc2d3;opacity:.35;animation:float 9s linear infinite}
+@keyframes float{to{transform:translateY(-115vh) rotate(25deg);opacity:0}}
+.screen>*{position:relative;z-index:1}
+.letter{white-space:pre-wrap;text-align:left;background:#fff8f0;color:#56243a;border-radius:18px;padding:clamp(20px,5vw,36px);font-size:1.12rem;line-height:1.85;box-shadow:0 15px 40px #0003}
+.signature{text-align:right;color:#9d244d;font-style:italic;margin-top:18px}
+#confetti{position:fixed;inset:0;pointer-events:none;z-index:5}
+.small{font:12px Arial,sans-serif;color:#e9cbd5;opacity:.85}
+footer{position:fixed;bottom:10px;left:0;right:0;text-align:center;font:11px Arial,sans-serif;color:#f5dce4aa;pointer-events:none}
+@media(max-width:420px){.cake{width:225px}.cake-wrap{height:215px}.cake{bottom:8px}.candle{bottom:126px}}
+</style>
+</head>
+<body>
+<div class="hearts" id="hearts"></div><canvas id="confetti"></canvas>
+<main>
+<section class="screen active" id="welcome">
+ <div class="panel">
+  <div class="kicker">A little surprise, made just for you</div>
+  <h1>Hey, <span class="script">Adi</span> ❤️</h1>
+  <p>Baby, I made something for you.<br>Take a breath, make a wish, and let this little surprise begin.</p>
+  <button class="btn" onclick="show('cake')">Open your surprise ✨</button>
+  <p class="small">Best opened with sound on 🔊</p>
+ </div>
+</section>
+<section class="screen" id="cake">
+ <div class="panel">
+  <div class="kicker">Your special day · 8 December 2026</div>
+  <h2>Make a wish, Baby! 🎂</h2>
+  <p>Close your eyes for a moment and wish for something beautiful.</p>
+  <div class="cake-wrap"><div class="candle" id="candle"><div class="flame"></div></div><div class="cake"></div></div>
+  <p class="script">Ready? Blow out your candle!</p>
+  <button class="btn" id="blowBtn" onclick="blowCandles()">Blow the candle 🕯️</button>
+  <p class="small">Tap the button to blow it out.</p>
+ </div>
+</section>
+<section class="screen" id="celebrate">
+ <div class="panel">
+  <div class="kicker">Today is all about you</div>
+  <h1>HAPPY<br><span class="script">BIRTHDAY!</span></h1>
+  <p>🎉 A whole lot of love, laughter and happiness for you, Adi! 🎉</p>
+  <button class="btn" onclick="playSongs()">Play the birthday music 🎵</button>
+  <p class="small" id="musicStatus">Your birthday melody, followed by an original romantic tune.</p>
+  <button class="btn secondary" onclick="show('letter')">One little letter for you 💌</button>
+ </div>
+</section>
+<section class="screen" id="letter">
+ <div class="panel">
+  <div class="kicker">From my heart to yours</div>
+  <h2>To my Baby, Adi ❤️</h2>
+  <div class="letter" id="letterText">Hey Baby, ❤️
+
+I really don't know how to describe how happy and how beautiful you have made my life. I never knew someone’s existence could make me this happy or make my life so much better and more beautiful.
+
+I had started believing that love wasn’t meant for me. But you showed me in a hundred different ways that love—and your love—was meant for me. Your love has made me so strong that I feel I can face every storm and every problem with courage.
+
+Your love has removed so much negativity from my life. Now, all I see is you—a whole world of positivity in my life. All I can say is thank you for being the best part of my life, and please, continue being that best part.
+
+I want you forever: today as my boyfriend, tomorrow as my husband, and always by my side as my partner and best friend. There is no Anu without my Adi. And seriously, Baby, you are my everything.
+
+I promise I’ll always be with you, through all your ups and downs.
+
+And once again, a very Happy Birthday! This is the first year we’re celebrating as a couple, and I feel like this is my birthday too—not just yours. It feels like my birthday all over again. I’m so excited and so happy to celebrate this with you.
+
+Thank you so much for being you. I love you. ❤️🫂</div>
+  <div class="signature">Forever yours,<br>Anu ❤️</div>
+  <button class="btn" onclick="show('ending')">One last thing…</button>
+ </div>
+</section>
+<section class="screen" id="ending">
+ <div class="panel">
+  <div class="kicker">A wish that comes with all my love</div>
+  <h1 class="script">I love you, Baby.</h1>
+  <p style="font-size:clamp(1.35rem,4vw,1.8rem);color:#f5cf79;font-style:italic">There is no Anu without my Adi. ❤️</p>
+  <p>Here's to another year of your dreams coming true, new adventures, unexpected joy and countless reasons to smile.</p>
+  <p class="script">Happy Birthday, Adi. ❤️</p>
+  <button class="btn secondary" onclick="show('welcome')">Replay your surprise ↻</button>
+ </div>
+</section>
+</main>
+<footer>Made with love, just for Adi ❤️</footer>
+<script>
+const screens=['welcome','cake','celebrate','letter','ending'];
+function show(id){screens.forEach(s=>document.getElementById(s).classList.toggle('active',s===id));if(id==='celebrate')burstConfetti();}
+function blowCandles(){document.getElementById('candle').classList.add('out');document.getElementById('blowBtn').disabled=true;document.getElementById('blowBtn').textContent='Wish made! ❤️';burstConfetti();setTimeout(()=>{show('celebrate');playSongs();},1100);}
+function burstConfetti(){const c=document.getElementById('confetti'),ctx=c.getContext('2d');c.width=innerWidth*devicePixelRatio;c.height=innerHeight*devicePixelRatio;ctx.scale(devicePixelRatio,devicePixelRatio);let bits=Array.from({length:170},()=>({x:innerWidth/2+(Math.random()-.5)*innerWidth*.7,y:innerHeight*.25+(Math.random()-.5)*innerHeight*.3,vx:(Math.random()-.5)*9,vy:Math.random()*-8-2,g:.18+Math.random()*.12,size:3+Math.random()*5,life:100+Math.random()*70,h:Math.random()*360}));function frame(){ctx.clearRect(0,0,innerWidth,innerHeight);bits.forEach(b=>{b.x+=b.vx;b.y+=b.vy;b.vy+=b.g;b.life--;ctx.fillStyle=`hsl(${b.h},90%,70%)`;ctx.fillRect(b.x,b.y,b.size,b.size*1.6)});bits=bits.filter(b=>b.life>0&&b.y<innerHeight+30);if(bits.length)requestAnimationFrame(frame);else ctx.clearRect(0,0,c.width,c.height)}frame();}
+let audioCtx=null;
+function tone(freq,start,duration,volume=.12,type='sine'){const o=audioCtx.createOscillator(),g=audioCtx.createGain();o.type=type;o.frequency.value=freq;g.gain.setValueAtTime(.0001,start);g.gain.exponentialRampToValueAtTime(volume,start+.025);g.gain.exponentialRampToValueAtTime(.0001,start+duration);o.connect(g);g.connect(audioCtx.destination);o.start(start);o.stop(start+duration+.03);}
+function playSongs(){try{audioCtx=audioCtx||new(window.AudioContext||window.webkitAudioContext)();audioCtx.resume();const now=audioCtx.currentTime+.12;const n={C4:261.63,D4:293.66,E4:329.63,F4:349.23,G4:392,A4:440,B4:493.88,C5:523.25,D5:587.33,E5:659.25,F5:698.46,G5:783.99};const birthday=[['G4',.38],['G4',.38],['A4',.76],['G4',.76],['C5',.76],['B4',1.25],['G4',.38],['G4',.38],['A4',.76],['G4',.76],['D5',.76],['C5',1.25],['G4',.38],['G4',.38],['G5',.76],['E5',.76],['C5',.76],['B4',.76],['A4',1.1],['F5',.38],['F5',.38],['E5',.76],['C5',.76],['D5',.76],['C5',1.3]];let t=now;birthday.forEach(([k,d])=>{tone(n[k],t,d*.86,.12,'triangle');t+=d*.92});t+=.45;const romantic=[['E4',.45],['G4',.45],['C5',.8],['B4',.45],['A4',.45],['G4',.9],['E4',.45],['G4',.45],['D5',.8],['C5',.5],['A4',.5],['G4',1.1],['F4',.45],['A4',.45],['C5',.8],['G4',.55],['E4',1.2]];romantic.forEach(([k,d],i)=>{tone(n[k],t,d,.075,'sine');tone(n[['C4','E4','G4'][i%3]],t,d*.8,.035,'triangle');t+=d*.9});document.getElementById('musicStatus').textContent='Playing a little birthday tune followed by an original romantic melody ❤️';}catch(e){document.getElementById('musicStatus').textContent='Tap Play again to enable sound on your device.'}}
+for(let i=0;i<18;i++){const h=document.createElement('span');h.className='heart';h.textContent='♥';h.style.left=Math.random()*100+'%';h.style.fontSize=(12+Math.random()*22)+'px';h.style.animationDelay=(Math.random()*9)+'s';h.style.animationDuration=(7+Math.random()*7)+'s';document.getElementById('hearts').appendChild(h)}
+window.addEventListener('resize',()=>{const c=document.getElementById('confetti');c.width=innerWidth*devicePixelRatio;c.height=innerHeight*devicePixelRatio});
+</script>
+</body>
+</html>
